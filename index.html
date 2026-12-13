@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: Семейное право Республики Казахстан</title>
+    <style>
+        :root {
+            --bg-primary: #f4f6f9;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #eef1f6;
+            --text-primary: #1a202c;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --border-color: #e2e8f0;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-soft: #eff6ff;
+            --success-bg: #dcfce7;
+            --success-border: #22c55e;
+            --success-text: #14532d;
+            --error-bg: #fee2e2;
+            --error-border: #ef4444;
+            --error-text: #7f1d1d;
+            --warning-bg: #fef3c7;
+            --warning-text: #78350f;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+            --radius: 12px;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #111318;
+            --bg-secondary: #1a1d24;
+            --bg-tertiary: #242832;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #2e3440;
+            --accent-color: #3b82f6;
+            --accent-hover: #60a5fa;
+            --accent-soft: #1e293b;
+            --success-bg: rgba(34, 197, 94, 0.16);
+            --success-border: #22c55e;
+            --success-text: #86efac;
+            --error-bg: rgba(239, 68, 68, 0.16);
+            --error-border: #ef4444;
+            --error-text: #fca5a5;
+            --warning-bg: rgba(245, 158, 11, 0.16);
+            --warning-text: #fcd34d;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.55;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            padding-bottom: 60px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* Header & Top Bar */
+        header {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .title-block h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .title-block p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .stat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+        }
+
+        .stat-pill.correct {
+            background: var(--success-bg);
+            color: var(--success-text);
+        }
+
+        .stat-pill.wrong {
+            background: var(--error-bg);
+            color: var(--error-text);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: var(--bg-tertiary);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Controls Panel */
+        .controls-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-top: 16px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mode-switch {
+            display: inline-flex;
+            background: var(--bg-tertiary);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .mode-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 7px 14px;
+            border-radius: 7px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: var(--accent-color);
+            color: #ffffff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            transition: all 0.15s ease;
+        }
+
+        .btn:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-active-filter {
+            background: var(--error-bg);
+            color: var(--error-text);
+            border-color: var(--error-border);
+        }
+
+        .toggle-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            user-select: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: var(--bg-tertiary);
+        }
+
+        .toggle-label input {
+            accent-color: var(--accent-color);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        /* Search & Nav Drawer */
+        .search-nav-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 220px;
+            padding: 9px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-color);
+        }
+
+        .nav-grid {
+            display: none;
+            grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+            gap: 6px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .nav-grid.open {
+            display: grid;
+        }
+
+        .nav-cell {
+            height: 34px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s;
+        }
+
+        .nav-cell:hover {
+            transform: scale(1.06);
+            border-color: var(--accent-color);
+        }
+
+        .nav-cell.answered-selected {
+            background: var(--accent-soft);
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .nav-cell.answered-correct {
+            background: var(--success-bg);
+            border-color: var(--success-border);
+            color: var(--success-text);
+        }
+
+        .nav-cell.answered-wrong {
+            background: var(--error-bg);
+            border-color: var(--error-border);
+            color: var(--error-text);
+        }
+
+        /* Result Banner */
+        .result-banner {
+            display: none;
+            background: var(--bg-secondary);
+            border: 2px solid var(--accent-color);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-top: 16px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        .result-banner.visible {
+            display: block;
+        }
+
+        .result-score {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            margin: 6px 0;
+        }
+
+        .result-details {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+        }
+
+        /* Question Cards */
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .question-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+            scroll-margin-top: 120px;
+            transition: border-color 0.2s;
+        }
+
+        .question-card.card-correct {
+            border-left: 5px solid var(--success-border);
+        }
+
+        .question-card.card-wrong {
+            border-left: 5px solid var(--error-border);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .q-badge {
+            display: inline-block;
+            background: var(--bg-tertiary);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .question-text {
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            flex: 1;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 11px 14px;
+            border-radius: 9px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 0.94rem;
+            line-height: 1.4;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            transition: all 0.15s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--accent-color);
+            background: var(--accent-soft);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-top: 1px;
+        }
+
+        /* States for options */
+        .option-btn.selected {
+            border-color: var(--accent-color);
+            background: var(--accent-soft);
+        }
+
+        .option-btn.selected .option-letter {
+            background: var(--accent-color);
+            color: #fff;
+            border-color: var(--accent-color);
+        }
+
+        .option-btn.correct {
+            background: var(--success-bg);
+            border-color: var(--success-border);
+            color: var(--success-text);
+            font-weight: 600;
+        }
+
+        .option-btn.correct .option-letter {
+            background: var(--success-border);
+            color: #fff;
+            border-color: var(--success-border);
+        }
+
+        .option-btn.wrong {
+            background: var(--error-bg);
+            border-color: var(--error-border);
+            color: var(--error-text);
+        }
+
+        .option-btn.wrong .option-letter {
+            background: var(--error-border);
+            color: #fff;
+            border-color: var(--error-border);
+        }
+
+        .exam-submit-box {
+            margin-top: 24px;
+            text-align: center;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        /* Modal / Toast message */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--text-primary);
+            color: var(--bg-secondary);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 200;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            .title-block h1 {
+                font-size: 1rem;
+            }
+            .question-card {
+                padding: 14px;
+            }
+            .option-btn {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="header-top">
+            <div class="title-block">
+                <h1>Семейное право Республики Казахстан</h1>
+                <p>Кодекс РК «О браке (супружестве) и семье» • 84 вопроса</p>
+            </div>
+            <div class="stats-bar">
+                <span class="stat-pill" id="stat-progress">Отвечено: 0 / 84</span>
+                <span class="stat-pill correct" id="stat-correct">Верно: 0</span>
+                <span class="stat-pill wrong" id="stat-wrong">Ошибки: 0</span>
+                <span class="stat-pill" id="stat-percent">0%</span>
+            </div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <!-- Controls -->
+    <div class="controls-card">
+        <div class="controls-row">
+            <div class="mode-switch" role="group" aria-label="Режим тестирования">
+                <button type="button" class="mode-btn active" id="mode-training" onclick="setMode('training')">Режим тренировки</button>
+                <button type="button" class="mode-btn" id="mode-exam" onclick="setMode('exam')">Режим экзамена</button>
+            </div>
+
+            <div class="btn-group">
+                <label class="toggle-label" title="Перемешивать порядок самих вопросов при перезапуске">
+                    <input type="checkbox" id="shuffle-questions-toggle" onchange="restartTest()">
+                    <span>Перемешать вопросы</span>
+                </label>
+                <button type="button" class="btn" id="filter-errors-btn" onclick="toggleErrorFilter()">Только ошибки</button>
+                <button type="button" class="btn btn-primary" onclick="restartTest()">Начать заново (перемешать)</button>
+                <button type="button" class="btn" id="theme-btn" onclick="toggleTheme()" title="Сменить тему">🌓</button>
+            </div>
+        </div>
+
+        <div class="search-nav-row">
+            <input type="text" class="search-input" id="search-input" placeholder="Поиск по тексту вопроса или вариантам..." oninput="renderQuestions()">
+            <button type="button" class="btn" onclick="toggleNavGrid()">Карта вопросов ▾</button>
+        </div>
+
+        <div class="nav-grid" id="nav-grid"></div>
+    </div>
+
+    <!-- Result Summary Banner -->
+    <div class="result-banner" id="result-banner">
+        <div style="font-weight: 700; font-size: 1.1rem;">Результаты тестирования</div>
+        <div class="result-score" id="result-score-text">0 из 84 (0%)</div>
+        <div class="result-details" id="result-details-text"></div>
+        <div class="btn-group" style="justify-content: center;">
+            <button type="button" class="btn btn-primary" onclick="restartTest()">Пройти заново (перемешать ответы)</button>
+            <button type="button" class="btn" onclick="enableErrorFilterFromBanner()">Показать только ошибки</button>
+        </div>
+    </div>
+
+    <!-- Questions Container -->
+    <div class="questions-list" id="questions-list"></div>
+
+    <!-- Bottom Exam Submit Button -->
+    <div class="exam-submit-box" id="exam-submit-box" style="display: none;">
+        <p style="margin-bottom: 12px; color: var(--text-secondary); font-size: 0.92rem;">
+            В режиме экзамена правильные ответы скрыты до завершения проверки.
+        </p>
+        <button type="button" class="btn btn-primary" style="padding: 12px 28px; font-size: 1rem;" onclick="finishExam()">
+            Завершить экзамен и проверить ответы
+        </button>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    // База всех 84 вопросов. В каждом объекте options[0] — правильный ответ согласно исходному списку.
+    const RAW_QUESTIONS = [
+        {
+            q: "юридически оформленные обстоятельства, которые индивидуализируют человека и с которыми связано возникновение, наличие и прекращение его прав и обязанностей",
+            options: [
+                "акты гражданского состояния",
+                "удостоверение личности",
+                "правоустанавливающий документ",
+                "юридический факт",
+                "паспорт"
+            ]
+        },
+        {
+            q: "ребенок, родители которого отказались от его дальнейшего воспитания, обучения, материального обеспечения путем оформления соответствующих юридических документов",
+            options: [
+                "отказной ребенок",
+                "ребенок, оставшийся без попечения родителей",
+                "ребенок-сирота",
+                "детдомовский ребенок",
+                "нет верного ответа"
+            ]
+        },
+        {
+            q: "ребенок, у которого умерли оба или единственный родитель",
+            options: [
+                "ребенок-сирота",
+                "отказной ребенок",
+                "ребенок, оставшийся без попечения родителей",
+                "детдомовский ребенок",
+                "нет верного ответа"
+            ]
+        },
+        {
+            q: "денежное или материальное содержание, которое одно лицо обязано предоставить другому лицу, имеющему право на его получение",
+            options: [
+                "алименты",
+                "компенсация",
+                "пособие",
+                "материальная помощь",
+                "финансовая помощь"
+            ]
+        },
+        {
+            q: "лицо, не достигшее восемнадцатилетнего возраста (совершеннолетия), согласно Кодекса РК «О браке (супружестве) и семье»",
+            options: [
+                "ребенок (дети)",
+                "детство",
+                "наследник",
+                "несовершеннолетний",
+                "дитя"
+            ]
+        },
+        {
+            q: "правовое состояние лиц, не достигших совершеннолетия;",
+            options: [
+                "детство",
+                "ребенок",
+                "юность",
+                "дитя",
+                "отрочество"
+            ]
+        },
+        {
+            q: "правовая форма передачи ребенка (детей) на воспитание в семью на основании судебного решения, в результате которой возникают личные неимущественные и имущественные права и обязанности, приравниваемые к правам и обязанностям родственников по происхождению",
+            options: [
+                "усыновление (удочерение)",
+                "опека",
+                "попечительство",
+                "патронат",
+                "гостевая семья"
+            ]
+        },
+        {
+            q: "форма устройства в семью, принявшую на воспитание не менее четырех и не более десяти детей-сирот, детей, оставшихся без попечения родителей, находящихся в организациях образования для детей-сирот, детей, оставшихся без попечения родителей",
+            options: [
+                "приемная семья",
+                "гостевая семья",
+                "усыновление (удочерение)",
+                "опека",
+                "патронат"
+            ]
+        },
+        {
+            q: "семья, временно принявшая на воспитание детей-сирот, детей, оставшихся без попечения родителей, находящихся в организациях всех типов (образовательные, медицинские и другие), в периоды, не связанные с образовательным процессом (каникулы, выходные и праздничные дни)",
+            options: [
+                "гостевая семья",
+                "усыновление (удочерение)",
+                "опека",
+                "приемная семья",
+                "патронат"
+            ]
+        },
+        {
+            q: "родители (родитель), усыновители (удочерители), опекун или попечитель, приемный родитель (приемные родители), патронатный воспитатель и другие заменяющие их лица, осуществляющие в соответствии с законодательством Республики Казахстан заботу, образование, воспитание, защиту прав и интересов ребенка",
+            options: [
+                "законные представители ребенка",
+                "близкие родственники",
+                "родители",
+                "усыновители",
+                "патронатный воспитатель"
+            ]
+        },
+        {
+            q: "родители (родитель), дети, усыновители (удочерители), усыновленные (удочеренные), полнородные и неполнородные братья и сестры, дедушка, бабушка, внуки",
+            options: [
+                "близкие родственники",
+                "законные представители ребенка",
+                "родственники",
+                "свойство",
+                "родство"
+            ]
+        },
+        {
+            q: "отношение одного из супругов к близким родственникам другого супруга",
+            options: [
+                "свойство",
+                "родство",
+                "связь",
+                "санация",
+                "родственники"
+            ]
+        },
+        {
+            q: "лица, находящиеся в родственной связи, имеющие общих предков до прадедушки и прабабушки.",
+            options: [
+                "родственники",
+                "свойство",
+                "родство",
+                "связь",
+                "санация"
+            ]
+        },
+        {
+            q: "правовая форма защиты прав и интересов ребенка (детей) в возрасте от четырнадцати до восемнадцати лет, а также совершеннолетних лиц, ограниченных судом в дееспособности вследствие злоупотребления азартными играми, пари, спиртными напитками или наркотическими средствами",
+            options: [
+                "попечительство",
+                "опека",
+                "патронат",
+                "законное представительство",
+                "родительство"
+            ]
+        },
+        {
+            q: "правовая форма защиты прав и интересов детей, не достигших четырнадцати лет, и лиц, признанных судом недееспособными",
+            options: [
+                "опека",
+                "попечительство",
+                "патронат",
+                "законное представительство",
+                "родительство"
+            ]
+        },
+        {
+            q: "форма воспитания, при которой дети-сироты, дети, оставшиеся без попечения родителей (родителя), передаются на патронатное воспитание в семьи по договору, заключаемому органом, осуществляющим функции по опеке или попечительству, и лицом, выразившим желание взять ребенка (детей) на воспитание",
+            options: [
+                "патронат",
+                "опека",
+                "попечительство",
+                "усыновление",
+                "патронатная семья"
+            ]
+        },
+        {
+            q: "режим собственности супругов, установленный брачным договором",
+            options: [
+                "договорный режим имущества",
+                "законный режим имущества",
+                "контрактный режим имущества",
+                "брачный режим имущества",
+                "брачно-контрактный режим имущества"
+            ]
+        },
+        {
+            q: "режим собственности супругов, установленный не брачным договором, а законодательством",
+            options: [
+                "законный режим имущества",
+                "договорный режим имущества",
+                "контрактный режим имущества",
+                "брачный режим имущества",
+                "брачно-контрактный режим имущества"
+            ]
+        },
+        {
+            q: "женщина, вынашивающая плод после применения вспомогательных репродуктивных методов и технологий и рожающая ребенка (детей) для заказчиков согласно договору суррогатного материнства;",
+            options: [
+                "суррогатная мать",
+                "суррогатное материнство",
+                "договор суррогатного материнства",
+                "репродуктивное материнство",
+                "нет верного ответа"
+            ]
+        },
+        {
+            q: "вынашивание и рождение ребенка (детей), включая случаи преждевременных родов, по договору между суррогатной матерью и супругами с выплатой вознаграждения;",
+            options: [
+                "суррогатное материнство",
+                "суррогатная мать",
+                "договор суррогатного материнства",
+                "репродуктивное материнство",
+                "нет верного ответа"
+            ]
+        },
+        {
+            q: "нотариально удостоверенное письменное соглашение между лицами, состоящими в браке (супружестве) и желающими иметь ребенка, и женщиной, давшей свое согласие на вынашивание и рождение ребенка путем применения вспомогательных репродуктивных методов и технологий",
+            options: [
+                "договор суррогатного материнства",
+                "суррогатное материнство",
+                "брачный договор",
+                "брачный контракт",
+                "нет верного ответа"
+            ]
+        },
+        {
+            q: "здоровье человека, отражающее его способность к воспроизводству полноценного потомства",
+            options: [
+                "репродуктивное здоровье",
+                "ментальное здоровье",
+                "физическое здоровье",
+                "медико-генетическое здоровье",
+                "нет верного ответа"
+            ]
+        },
+        {
+            q: "комплекс медицинских мероприятий по диагностике, лечению и реабилитации, направленных на коррекцию репродуктивной деятельности граждан",
+            options: [
+                "вспомогательные репродуктивные методы и технологии",
+                "суррогатное материнство",
+                "медицинское обследование лиц, вступающих в брак",
+                "консультирование и обследование по медицинским, а также по медико-генетическим вопросам",
+                "нет верного ответа"
+            ]
+        },
+        {
+            q: "круг лиц, связанных имущественными и личными неимущественными правами, и обязанностями, вытекающими из брака (супружества), родства, свойства, усыновления (удочерения) или иной формы принятия детей на воспитание и призванными способствовать укреплению и развитию семейных отношений;",
+            options: [
+                "семья",
+                "супруги",
+                "родственники",
+                "близкие родственники",
+                "свойство"
+            ]
+        },
+        {
+            q: "состояние либо несостояние в браке (супружестве) или расторжение брака (супружества), вдовство, наличие или отсутствие детей или других членов семьи",
+            options: [
+                "семейное положение",
+                "свойство",
+                "социальный статус",
+                "брачное положение",
+                "родственное положение"
+            ]
+        },
+        {
+            q: "установленный Кодексом РК «О браке (супружестве) и семье», возраст, по достижении которого лицо вправе вступить в брак",
+            options: [
+                "брачный возраст",
+                "совершеннолетний возраст",
+                "возраст полной дееспособности",
+                "семейный возраст",
+                "нет верного ответа"
+            ]
+        },
+        {
+            q: "равноправный союз между мужчиной и женщиной, заключенный при свободном и полном согласии сторон в установленном законом Республики Казахстан порядке, с целью создания семьи, порождающий имущественные и личные неимущественные права, и обязанности между супругами",
+            options: [
+                "брак",
+                "семья",
+                "родство",
+                "замужество-женитьба",
+                "создание семьи"
+            ]
+        },
+        {
+            q: "брак, заключенный в установленном законом Республики Казахстан порядке, без намерения супругов или одного из них создать семью",
+            options: [
+                "фиктивный брак",
+                "недействительный брак",
+                "брак по расчету",
+                "«гражданский» брак",
+                "брак, заключенный по религиозным обрядам"
+            ]
+        },
+        {
+            q: "Брачно-семейное законодательство Республики Казахстан основывается на принципах (укажите не верный ответ):",
+            options: [
+                "произвольное вмешательство кого-либо в дела семьи",
+                "приоритетной защиты прав и интересов несовершеннолетних, пожилых и нетрудоспособных членов семьи",
+                "добровольности брачного (супружеского) союза мужчины и женщины; равенства прав супругов в семье",
+                "поддержания здорового образа жизни всех членов семьи"
+            ]
+        },
+        {
+            q: "Брачно-семейное законодательство Республики Казахстан основывается на принципах (укажите не верный ответ):",
+            options: [
+                "приоритетного положения мужчины в семье",
+                "разрешения внутрисемейных вопросов по взаимному согласию",
+                "приоритета семейного воспитания детей, заботы об их развитии и благосостоянии",
+                "обеспечения беспрепятственного осуществления членами семьи своих прав, возможности судебной защиты этих прав",
+                "недопустимости произвольного вмешательства кого-либо в дела семьи"
+            ]
+        },
+        {
+            q: "Признается брак (супружество)",
+            options: [
+                "заключенный только государственными органами",
+                "заключенный по религиозным обрядам и церемониям",
+                "фактическое сожительство как мужчины и женщины",
+                "заключенный государственными органами или же по религиозным обрядам и церемониям",
+                "заключенный государственными органами, а также фактическое сожительство мужчины и женщины"
+            ]
+        },
+        {
+            q: "признается ли браком фактическое сожительство мужчины и женщины",
+            options: [
+                "нет",
+                "признается в случае совершения религиозного обряда и церемонии",
+                "признается в случае наличия совместного ребенка или детей",
+                "признается в случае длительного периода совместного проживания",
+                "признается в случае наличия совместно нажитого имущества"
+            ]
+        },
+        {
+            q: "Брак, заключенный по религиозным обрядам и церемониям приравнивается ли к зарегистрированному в регистрирующих органах браку",
+            options: [
+                "Нет",
+                "Да",
+                "признается в случае наличия совместного ребенка или детей",
+                "признается в случае длительного периода совместного проживания",
+                "признается в случае наличия совместно нажитого имущества"
+            ]
+        },
+        {
+            q: "Какие условия необходимы для заключения брака (супружества)",
+            options: [
+                "необходимы свободное и полное согласие лиц, вступающих в брак, и достижение ими брачного возраста",
+                "необходимо свободное и полное согласие лиц, вступающих в брак",
+                "необходимо достижение брачного возраста лицами, вступающими в брак",
+                "необходимы свободное и полное согласие лиц, вступающих в брак и добровольность",
+                "необходимо свободное и полное согласие лиц, вступающих в брак и согласие родителей"
+            ]
+        },
+        {
+            q: "Брачный (супружеский) возраст устанавливается",
+            options: [
+                "для мужчин и женщин в восемнадцать лет",
+                "для мужчин в восемнадцать лет и женщин в шестнадцать лет",
+                "для мужчин и женщин в шестнадцать лет",
+                "для мужчин в восемнадцать лет и женщин в семнадцать лет",
+                "для мужчин и женщин брачный возраст не установлен"
+            ]
+        },
+        {
+            q: "Регистрирующие органы по месту государственной регистрации заключения брака снижают брачный возраст",
+            options: [
+                "на срок не более двух лет при наличии уважительных причин",
+                "на срок не более двух лет",
+                "на срок не более одного года",
+                "на срок не более одного года при наличии уважительных причин",
+                "на срок не более двух лет для женщины при наличии уважительных причин"
+            ]
+        },
+        {
+            q: "Уважительной причиной для снижения брачного возраста является",
+            options: [
+                "беременность и рождение общего ребенка",
+                "беременность",
+                "рождение общего ребенка",
+                "беременность и рождение ребенка",
+                "желание вступить в брак"
+            ]
+        },
+        {
+            q: "Кем подается Ходатайство о снижении брачного возраста",
+            options: [
+                "лицами, желающими вступить в брак и их родителями либо попечителями",
+                "лицами, желающими вступить в брак",
+                "родителями либо попечителями лиц, желающими вступить в брак",
+                "местным исполнительным органом",
+                "регистрирующим органом по месту государственной регистрации заключения брака"
+            ]
+        },
+        {
+            q: "Снижение брачного возраста для лица не достигшего брачного возраста, допускается",
+            options: [
+                "только с согласия лица, вступающего в брак и их родителями либо попечителями",
+                "только с согласия лица, вступающего в брак",
+                "только с согласия их родителя либо попечителя",
+                "нет верного ответа",
+                "без каких-либо согласий"
+            ]
+        },
+        {
+            q: "Не допускается заключение брака (супружества) между (укажите не верный ответ):",
+            options: [
+                "лицами, из которых хотя бы одно лицо уже состояло в браке и развелось",
+                "лицами одного пола",
+                "лицами, хотя бы одно из которых признано недееспособным вследствие психического заболевания или слабоумия по решению суда, вступившему в законную силу",
+                "лицами, из которых хотя бы одно лицо уже состоит в другом зарегистрированном браке",
+                "усыновителями и усыновленными, детьми усыновителей и усыновленными детьми;"
+            ]
+        },
+        {
+            q: "Не допускается заключение брака (супружества) между (укажите не верный ответ):",
+            options: [
+                "лицами, хотя бы одно из которых осуждено к лишению свободы на срок не менее 3-х лет",
+                "лицами, хотя бы одно из которых признано недееспособным вследствие психического заболевания или слабоумия по решению суда, вступившему в законную силу",
+                "лицами одного пола",
+                "лицами, из которых хотя бы одно лицо уже состоит в другом зарегистрированном браке",
+                "близкими родственниками"
+            ]
+        },
+        {
+            q: "Непосредственный отраслевой источник семейного права РК",
+            options: [
+                "Кодекс Республики Казахстан «О браке (супружестве) и семье»",
+                "Кодекс Республики Казахстан «О браке и семье»",
+                "Закон Республики Казахстан «О браке (супружестве) и семье»",
+                "Закон Республики Казахстан «О браке и семье»",
+                "Семейный кодекс Республики Казахстан"
+            ]
+        },
+        {
+            q: "Допускается ли заключение брака по доверенности",
+            options: [
+                "Нет, только при личном присутствии лиц, вступающих в брак",
+                "Можно только в исключительных случаях (тяжелая болезнь, инвалидность, связанная с затруднениями в передвижении, нахождение под стражей или в местах лишения свободы)",
+                "Можно только при наличии особых обстоятельств (беременности, рождения ребенка, непосредственной опасности для жизни одной из сторон и других особых обстоятельств)",
+                "Можно, при наличии соответствующего разрешения",
+                "Допускается"
+            ]
+        },
+        {
+            q: "На каких условиях организациями здравоохранения проводятся консультирование и обследование по медицинским, а также по медико-генетическим вопросам и вопросам охраны репродуктивного здоровья лиц, желающих вступить в брак",
+            options: [
+                "Добровольно, только с обоюдного согласия лиц, желающих вступить в брак",
+                "В обязательном порядке для лиц, желающих вступить в брак",
+                "В принудительном порядке для лиц, желающих вступить в брак",
+                "По инициативе одного из лиц, вступающих брак, при этом второе лицо будет также обязано пройти обследование",
+                "Добровольно"
+            ]
+        },
+        {
+            q: "По истечении какого времени после подачи заявления в регистрирующий орган производится заключение брака (супружества)",
+            options: [
+                "по истечении пятнадцати календарных дней со дня подачи заявления",
+                "по истечении тридцати календарных дней со дня подачи заявления",
+                "по истечении двадцати календарных дней со дня подачи заявления",
+                "по истечении десяти календарных дней со дня подачи заявления",
+                "по истечении шестидесяти календарных дней со дня подачи заявления"
+            ]
+        },
+        {
+            q: "При наличии особых обстоятельств (беременности, рождения ребенка, непосредственной опасности для жизни одной из сторон и других особых обстоятельств) государственная регистрация заключения брака по желанию вступающих в брак производится",
+            options: [
+                "в день подачи заявления",
+                "по истечении пятнадцати календарных дней со дня подачи заявления",
+                "по истечении тридцати календарных дней со дня подачи заявления",
+                "по истечении двадцати календарных дней со дня подачи заявления",
+                "по истечении десяти календарных дней со дня подачи заявления"
+            ]
+        },
+        {
+            q: "Где заключается брак (супружество)",
+            options: [
+                "в регистрирующих органах либо в специально предназначенных государственных дворцах бракосочетаний",
+                "в цоне",
+                "в религиозном учреждении",
+                "в регистрирующих органах",
+                "в специально предназначенных государственных дворцах бракосочетаний"
+            ]
+        },
+        {
+            q: "Какой из перечисленных вариантов не относится к исключительным случаям, при которых регистрация брака производится на дому, в медицинской или иной организации в присутствии лиц, вступающих в брак",
+            options: [
+                "нахождение в длительной командировке",
+                "тяжелая болезнь,",
+                "инвалидность, связанная с затруднениями в передвижении,",
+                "нахождение под стражей",
+                "нахождение в местах лишения свободы"
+            ]
+        },
+        {
+            q: "прекращение юридических отношений между супругами в результате не зависящих от них обстоятельств (смерти, объявления одного из них умершим или признания безвестно отсутствующим) либо в результате действий по личной воле как обоих, так и одного из супругов путем расторжения брака (супружества) в порядке, установленном Кодексом",
+            options: [
+                "Прекращение брака",
+                "Расторжение брака",
+                "Признание брака недействительным",
+                "Развод",
+                "Признание брака фиктивным"
+            ]
+        },
+        {
+            q: "В каких органах производится расторжение брака",
+            options: [
+                "в регистрирующем органе и в суде",
+                "в специально предназначенных государственных дворцах бракосочетаний",
+                "в религиозном учреждении",
+                "в регистрирующем органе",
+                "в суде"
+            ]
+        },
+        {
+            q: "Расторжение брака (супружества) невозможно без согласия супруги",
+            options: [
+                "в период ее беременности и течение первого года жизни ребенка",
+                "в период ее беременности",
+                "в течение первого года жизни ребенка",
+                "до достижения совместного ребенка трех лет",
+                "в период ее беременности и течение первых трех лет жизни ребенка"
+            ]
+        },
+        {
+            q: "По общим правилам расторжение брака (супружества) в судебном порядке производится по истечении",
+            options: [
+                "одного месяца со дня подачи в суд супругами заявления о расторжении брака",
+                "трех месяцев со дня подачи в суд супругами заявления о расторжении брака",
+                "шести месяцев со дня подачи в суд супругами заявления о расторжении брака",
+                "двух месяцев со дня подачи в суд супругами заявления о расторжении брака",
+                "в день подачи в суд супругами заявления о расторжении брака"
+            ]
+        },
+        {
+            q: "При отсутствии согласия одного из супругов на расторжение брака (супружества) суд вправе принять меры к примирению супругов и отложить разбирательство дела, назначив супругам срок для примирения",
+            options: [
+                "в пределах шести месяцев",
+                "в пределах трех месяцев",
+                "в пределах одного месяца",
+                "в пределах двух месяцев",
+                "в пределах одного года"
+            ]
+        },
+        {
+            q: "В каких случаях суд может расторгнуть брак (супружество) без выяснения мотивов расторжения брака (супружества)",
+            options: [
+                "при наличии взаимного согласия на расторжение брака супругов, имеющих общих несовершеннолетних детей",
+                "отсутствия согласия одного из супругов на расторжение брака",
+                "наличия имущественных и иных претензий супругов друг к другу",
+                "если один из супругов, несмотря на отсутствие у него возражений, своими действиями либо бездействием уклоняется от расторжения брака",
+                "признания одного из супругов недееспособным"
+            ]
+        },
+        {
+            q: "С какого момента прекращается брак при расторжении брака (супружества) в суде –",
+            options: [
+                "со дня вступления в законную силу решения суда о расторжении брака",
+                "со дня вынесения решения суда о расторжении брака",
+                "дня государственной регистрации расторжения брака в книге записи актов гражданского состояния",
+                "в течение трех дней со дня вступления в законную силу решения суда о расторжении брака",
+                "в течение месяца со дня вступления в законную силу решения суда о расторжении брака"
+            ]
+        },
+        {
+            q: "В течение какого срока со дня вступления в законную силу решения суда о расторжении брака суд обязан направить копию решения суда в регистрирующий орган по месту вынесения решения, а также по месту государственной регистрации заключения брака",
+            options: [
+                "в течение трех дней со дня вступления в законную силу решения суда о расторжении брака",
+                "в течение пятнадцати дней со дня вступления в законную силу решения суда о расторжении брака",
+                "в течение месяца со дня вступления в законную силу решения суда о расторжении брака",
+                "в тот же день, как решение суда о расторжении брака вступило в законную силу",
+                "в тот же день как вынесено решение суда"
+            ]
+        },
+        {
+            q: "Где производится расторжение брака (супружества) при взаимном согласии на расторжение брака супругов, не имеющих общих несовершеннолетних детей, и при отсутствии имущественных и иных претензий друг к другу.",
+            options: [
+                "в регистрирующем органе",
+                "в суде",
+                "в регистрирующем органе и в суде",
+                "в специально предназначенных государственных дворцах бракосочетаний",
+                "в религиозном учреждении"
+            ]
+        },
+        {
+            q: "Порядок передачи детей, являющихся гражданами Республики Казахстан, на усыновление утверждается",
+            options: [
+                "Правительством Республики Казахстан",
+                "Органами опеки и попечительства",
+                "Судом",
+                "Министерством юстиции",
+                "Детским домом"
+            ]
+        },
+        {
+            q: "Права и обязанности усыновителя и усыновленного ребенка возникают",
+            options: [
+                "со дня вступления в законную силу решения суда об усыновлении ребенка",
+                "со дня вынесения решения суда об усыновлении ребенка",
+                "со дня получения нового свидетельства о рождении",
+                "со дня обращения в суд с иском об усыновлении",
+                "нет верного ответа"
+            ]
+        },
+        {
+            q: "Разница в возрасте между усыновителем и усыновляемым ребенком должна быть",
+            options: [
+                "не менее 16 лет",
+                "не более 15 лет",
+                "не менее 18 лет",
+                "не более 18 лет",
+                "не более 30 лет"
+            ]
+        },
+        {
+            q: "Не требуется согласия родителей ребенка на его усыновление в случаях, если они:",
+            options: [
+                "все ответы верны",
+                "неизвестны или судом объявлены умершими, признаны безвестно отсутствующими",
+                "признаны судом недееспособными",
+                "лишены судом родительских прав",
+                "не проживают совместно с ребенком и уклоняются от его воспитания и содержания более шести месяцев по причинам, признанным судом неуважительными"
+            ]
+        },
+        {
+            q: "по достижении какого возраста для усыновления ребенка, необходимо его согласие",
+            options: [
+                "достигшего возраста 10 лет,",
+                "достигшего возраста 7 лет,",
+                "достигшего возраста 14 лет,",
+                "достигшего возраста 12 лет,",
+                "достигшего возраста 16 лет,"
+            ]
+        },
+        {
+            q: "Для обеспечения тайны усыновления по просьбе усыновителя могут быть изменены дата рождения усыновленного ребенка,",
+            options: [
+                "но не более чем на 6 месяцев",
+                "но не более чем на 1 месяц",
+                "но не более чем на 3 месяца",
+                "но не более чем на 1 год",
+                "но не более чем на 2 месяца"
+            ]
+        },
+        {
+            q: "Изменение даты рождения усыновленного ребенка допускается только при усыновлении ребенка в возрасте",
+            options: [
+                "до трех лет",
+                "до пяти лет",
+                "до десяти лет",
+                "до семи лет",
+                "до одного года"
+            ]
+        },
+        {
+            q: "Тайна усыновления ребенка охраняется",
+            options: [
+                "Законом",
+                "Судом",
+                "Прокуратурой",
+                "Органами опеки и попечительства",
+                "Все ответы верны"
+            ]
+        },
+        {
+            q: "Признание усыновления недействительным производится",
+            options: [
+                "в судебном порядке",
+                "органом, осуществляющим функции по опеке или попечительству",
+                "путем написания отказной у нотариуса",
+                "прокуратурой",
+                "нет верного ответа"
+            ]
+        },
+        {
+            q: "Требование о признании усыновления недействительным вправе предъявить",
+            options: [
+                "все ответы верны",
+                "родители усыновленного, прокурор",
+                "супруг усыновителя, прокурор",
+                "лица, права которых нарушены усыновлением",
+                "орган, осуществляющий функции по опеке или попечительству"
+            ]
+        },
+        {
+            q: "Отмена усыновления ребенка производится",
+            options: [
+                "в судебном порядке",
+                "органом, осуществляющим функции по опеке или попечительству",
+                "путем написания отказной у нотариуса",
+                "прокуратурой",
+                "нет верного ответа"
+            ]
+        },
+        {
+            q: "Усыновление прекращается",
+            options: [
+                "со дня вступления в законную силу решения суда об отмене усыновления ребенка",
+                "со дня вынесения решения суда об отмене усыновления ребенка",
+                "со дня подачи иска об отмене усыновления ребенка",
+                "со дня возбуждения дела судом об отмене усыновления ребенка",
+                "нет верного ответа"
+            ]
+        },
+        {
+            q: "Правом требовать отмену усыновления ребенка обладают",
+            options: [
+                "все ответы верны",
+                "его родители, прокурор в интересах ребенка",
+                "усыновители ребенка, супруг усыновителя, прокурор в интересах ребенка",
+                "усыновленный ребенок, достигший возраста четырнадцати лет",
+                "орган, осуществляющий функции по опеке или попечительству, а также прокурор в интересах ребенка"
+            ]
+        },
+        {
+            q: "Отмена усыновления ребенка не допускается, если к моменту предъявления требования об отмене усыновления усыновленный ребенок достиг",
+            options: [
+                "18 лет",
+                "16 лет",
+                "14 лет",
+                "10 лет",
+                "7 лет"
+            ]
+        },
+        {
+            q: "Какой количество детей-сирот, детей, оставшихся без попечения родителей может принять на воспитание приемная семья",
+            options: [
+                "не менее четырех и не более десяти",
+                "не менее трех и не более десяти",
+                "не менее двух и не более десяти",
+                "не менее двух и не более трех",
+                "не менее десяти и не более пятнадцати"
+            ]
+        },
+        {
+            q: "Лицо, принявшее ребенка в гостевую семью,",
+            options: [
+                "не является его законным представителем",
+                "является его законным представителем",
+                "является его опекуном",
+                "является его попечителем",
+                "является его усыновителем"
+            ]
+        },
+        {
+            q: "Передача ребенка лицу, принимающему ребенка в гостевую семью, осуществляется при условии",
+            options: [
+                "его регистрации в Республиканском банке данных",
+                "его регистрации в EGov",
+                "внесения им денежных средств",
+                "нет верного ответа",
+                "получения согласия через нотариуса"
+            ]
+        },
+        {
+            q: "Приемные родители по отношению к принятым на воспитание детям-сиротам, детям, оставшимся без попечения родителей,",
+            options: [
+                "обладают теми же правами и обязанностями, что опекуны и попечители",
+                "являются их усыновителями",
+                "являются их патронатными воспитателями",
+                "обладают теми же правами и обязанностями, что родители",
+                "нет верного ответа"
+            ]
+        },
+        {
+            q: "Основанием передачи ребенка в гостевую семью является",
+            options: [
+                "договор о передаче ребенка в гостевую семью",
+                "соглашение о передаче ребенка в гостевую семью",
+                "положение о передаче ребенка в гостевую семью",
+                "правила о передаче ребенка в гостевую семью",
+                "нет верного ответа"
+            ]
+        },
+        {
+            q: "Основанием возникновения патроната является",
+            options: [
+                "договор о передаче ребенка на патронатное воспитание",
+                "соглашение о передаче ребенка на патронатное воспитание",
+                "положение о передаче ребенка на патронатное воспитание",
+                "правила о передаче ребенка на патронатное воспитание",
+                "нет верного ответа"
+            ]
+        },
+        {
+            q: "по достижении какого возраста ребенок может быть передан патронатным воспитателям, только с его согласия",
+            options: [
+                "достигшего возраста 10 лет",
+                "достигшего возраста 7 лет,",
+                "достигшего возраста 14 лет",
+                "достигшего возраста 12 лет",
+                "достигшего возраста 16 лет"
+            ]
+        },
+        {
+            q: "Основанием передачи детей-сирот, детей, оставшихся без попечения родителей, в приемную семью является",
+            options: [
+                "договор о передаче в приемную семью",
+                "соглашение о передаче в приемную семью",
+                "положение о передаче в приемную семью",
+                "правила о передаче в приемную семью",
+                "нет верного ответа"
+            ]
+        },
+        {
+            q: "по достижении какого возраста ребенок может быть передан в гостевую семью, только с его согласия",
+            options: [
+                "достигшего возраста 10 лет",
+                "достигшего возраста 7 лет,",
+                "достигшего возраста 14 лет",
+                "достигшего возраста 12 лет",
+                "достигшего возраста 16 лет"
+            ]
+        },
+        {
+            q: "Соглашение об уплате алиментов, заключенное во внесудебном порядке, составляется в письменном виде в форме:",
+            options: [
+                "все ответы верны",
+                "нет верного ответа",
+                "соглашения об уплате алиментов - нотариусом",
+                "соглашения об урегулировании спора (конфликта) - медиатором",
+                "соглашения об урегулировании спора об уплате алиментов в порядке партисипативной процедуры - адвокатами, лицами, являющимися членами палаты юридических консультантов"
+            ]
+        },
+        {
+            q: "Алименты присуждаются с момента",
+            options: [
+                "обращения в суд",
+                "рождения ребенка",
+                "вынесения решения суда",
+                "вступления в законную силу решения суда",
+                "за последние три года"
+            ]
+        },
+        {
+            q: "При отсутствии соглашения об уплате алиментов алименты на несовершеннолетних детей взыскиваются судом с их родителей ежемесячно в размере: на одного ребенка",
+            options: [
+                "1/4 заработка и (или) иного дохода родителей",
+                "1/3 заработка и (или) иного дохода родителей",
+                "половины заработка и (или) иного дохода родителей",
+                "2/3 заработка и (или) иного дохода родителей",
+                "3/4 заработка и (или) иного дохода родителей"
+            ]
+        },
+        {
+            q: "При отсутствии соглашения об уплате алиментов алименты на несовершеннолетних детей взыскиваются судом с их родителей ежемесячно в размере: на двух детей",
+            options: [
+                "1/3 заработка и (или) иного дохода родителей",
+                "половины заработка и (или) иного дохода родителей",
+                "2/3 заработка и (или) иного дохода родителей",
+                "3/4 заработка и (или) иного дохода родителей",
+                "1/4 заработка и (или) иного дохода родителей"
+            ]
+        },
+        {
+            q: "При отсутствии соглашения об уплате алиментов алименты на несовершеннолетних детей взыскиваются судом с их родителей ежемесячно в размере: на трех и более детей",
+            options: [
+                "половины заработка и (или) иного дохода родителей",
+                "2/3 заработка и (или) иного дохода родителей",
+                "3/4 заработка и (или) иного дохода родителей",
+                "1/4 заработка и (или) иного дохода родителей",
+                "1/3 заработка и (или) иного дохода родителей"
+            ]
+        },
+        {
+            q: "Размер алиментов и порядок их предоставления бывшему супругу после расторжения брака (супружества) могут быть определены",
+            options: [
+                "соглашением между бывшими супругами либо судом",
+                "соглашением между бывшими супругами",
+                "судом",
+                "судом либо нотариусом",
+                "нотариусом"
+            ]
+        },
+        {
+            q: "Для лиц, отбывающих наказание в местах лишения свободы, если должник в этот период не работал, задолженность по алиментам определяется",
+            options: [
+                "в размере одного месячного расчетного показателя",
+                "из размера средней месячной заработной платы в РК на момент взыскания задолженности",
+                "из ежемесячных пособий и (или) социальных выплат, выплачиваемых из бюджетных средств и (или) Государственного фонда социального страхования",
+                "из их ежемесячной заработной платы и иного дохода",
+                "нет верного ответа"
+            ]
+        },
+        {
+            q: "Для должников, являющихся лицами с инвалидностью, ежемесячная выплата или задолженность по алиментам определяется из их ежемесячной заработной платы и иного дохода, а в случае, если они не работают, - определяется",
+            options: [
+                "из ежемесячных пособий и (или) социальных выплат, выплачиваемых из бюджетных средств и (или) Государственного фонда социального страхования",
+                "в размере одного месячного расчетного показателя",
+                "из размера средней месячной заработной платы в РК на момент взыскания задолженности",
+                "из их ежемесячной заработной платы и иного дохода",
+                "нет верного ответа"
+            ]
+        }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+    // Состояние приложения
+    let state = {
+        mode: 'training', // 'training' | 'exam'
+        examFinished: false,
+        filterErrors: false,
+        questions: [] // массив подготовленных вопросов с перемешанными вариантами
+    };
+
+    /**
+     * Алгоритм Фишера–Йетса для случайного перемешивания массива
+     */
+    function fisherYatesShuffle(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    /**
+     * Форматирование текста вопроса (первая буква заглавная для аккуратности)
+     */
+    function formatQuestionText(text) {
+        const trimmed = text.trim();
+        if (!trimmed) return "";
+        return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+    }
+
+    /**
+     * Инициализация / перезапуск теста с перемешиванием ответов (и вопросов при включенной опции)
+     */
+    function initTest() {
+        const shuffleQuestions = document.getElementById('shuffle-questions-toggle').checked;
+
+        let prepared = RAW_QUESTIONS.map((item, idx) => {
+            // Создаём объекты вариантов, отмечая первый (индекс 0) как правильный
+            const mappedOptions = item.options.map((optText, optIdx) => ({
+                text: optText.trim(),
+                isCorrect: optIdx === 0
+            }));
+
+            // Перемешиваем варианты ответов алгоритмом Фишера–Йетса
+            const shuffledOptions = fisherYatesShuffle(mappedOptions);
+
+            return {
+                id: idx + 1,
+                originalIndex: idx + 1,
+                question: formatQuestionText(item.q),
+                options: shuffledOptions,
+                selectedOptionIndex: null
+            };
+        });
+
+        if (shuffleQuestions) {
+            prepared = fisherYatesShuffle(prepared);
+        }
+
+        state.questions = prepared;
+        state.examFinished = false;
+        state.filterErrors = false;
+
+        document.getElementById('filter-errors-btn').classList.remove('btn-active-filter');
+        document.getElementById('result-banner').classList.remove('visible');
+        updateExamBoxVisibility();
+        renderAll();
+    }
+
+    function restartTest() {
+        initTest();
+        showToast('Тест обновлён, варианты ответов перемешаны');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setMode(newMode) {
+        if (state.mode === newMode) return;
+        state.mode = newMode;
+
+        document.getElementById('mode-training').classList.toggle('active', newMode === 'training');
+        document.getElementById('mode-exam').classList.toggle('active', newMode === 'exam');
+
+        // Перезапускаем тест при смене режима для честной проверки
+        initTest();
+        showToast(newMode === 'training' ? 'Включён режим тренировки' : 'Включён режим экзамена');
+    }
+
+    function updateExamBoxVisibility() {
+        const box = document.getElementById('exam-submit-box');
+        if (state.mode === 'exam' && !state.examFinished) {
+            box.style.display = 'block';
+        } else {
+            box.style.display = 'none';
+        }
+    }
+
+    function handleOptionSelect(qIndex, optIndex) {
+        const q = state.questions[qIndex];
+
+        // В режиме тренировки запрещаем менять ответ после выбора
+        if (state.mode === 'training' && q.selectedOptionIndex !== null) {
+            return;
+        }
+
+        // В режиме экзамена после завершения менять ответы нельзя
+        if (state.mode === 'exam' && state.examFinished) {
+            return;
+        }
+
+        q.selectedOptionIndex = optIndex;
+        renderAll();
+    }
+
+    function finishExam() {
+        state.examFinished = true;
+        updateExamBoxVisibility();
+        renderAll();
+
+        const stats = calculateStats();
+        const banner = document.getElementById('result-banner');
+        const scoreEl = document.getElementById('result-score-text');
+        const detailsEl = document.getElementById('result-details-text');
+
+        scoreEl.textContent = `${stats.correct} из ${stats.total} (${stats.percent}%)`;
+        detailsEl.textContent = `Отвечено: ${stats.answered} • Правильных: ${stats.correct} • Ошибок: ${stats.wrong} • Без ответа: ${stats.total - stats.answered}`;
+        banner.classList.add('visible');
+        banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function toggleErrorFilter() {
+        state.filterErrors = !state.filterErrors;
+        document.getElementById('filter-errors-btn').classList.toggle('btn-active-filter', state.filterErrors);
+        renderQuestions();
+    }
+
+    function enableErrorFilterFromBanner() {
+        state.filterErrors = true;
+        document.getElementById('filter-errors-btn').classList.add('btn-active-filter');
+        renderQuestions();
+        document.getElementById('questions-list').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function calculateStats() {
+        const total = state.questions.length;
+        let answered = 0;
+        let correct = 0;
+        let wrong = 0;
+
+        const revealAnswers = state.mode === 'training' || state.examFinished;
+
+        state.questions.forEach(q => {
+            if (q.selectedOptionIndex !== null) {
+                answered++;
+                if (revealAnswers) {
+                    if (q.options[q.selectedOptionIndex].isCorrect) {
+                        correct++;
+                    } else {
+                        wrong++;
+                    }
+                }
+            } else if (state.mode === 'exam' && state.examFinished) {
+                // В завершённом экзамене неотвеченный вопрос считается ошибкой
+                wrong++;
+            }
+        });
+
+        const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+        return { total, answered, correct, wrong, percent, revealAnswers };
+    }
+
+    function updateStatsUI() {
+        const stats = calculateStats();
+        document.getElementById('stat-progress').textContent = `Отвечено: ${stats.answered} / ${stats.total}`;
+
+        if (stats.revealAnswers) {
+            document.getElementById('stat-correct').textContent = `Верно: ${stats.correct}`;
+            document.getElementById('stat-wrong').textContent = `Ошибки: ${stats.wrong}`;
+            document.getElementById('stat-percent').textContent = `${stats.percent}%`;
+        } else {
+            document.getElementById('stat-correct').textContent = `Верно: —`;
+            document.getElementById('stat-wrong').textContent = `Ошибки: —`;
+            const answeredPct = Math.round((stats.answered / stats.total) * 100);
+            document.getElementById('stat-percent').textContent = `${answeredPct}%`;
+        }
+
+        const barPercent = stats.revealAnswers
+            ? Math.round((stats.answered / stats.total) * 100)
+            : Math.round((stats.answered / stats.total) * 100);
+        document.getElementById('progress-fill').style.width = `${barPercent}%`;
+    }
+
+    function renderNavGrid() {
+        const grid = document.getElementById('nav-grid');
+        grid.innerHTML = '';
+
+        const revealAnswers = state.mode === 'training' || state.examFinished;
+
+        state.questions.forEach((q, idx) => {
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            cell.className = 'nav-cell';
+            cell.textContent = idx + 1;
+            cell.title = `Перейти к вопросу №${idx + 1}`;
+
+            if (q.selectedOptionIndex !== null) {
+                if (revealAnswers) {
+                    const isRight = q.options[q.selectedOptionIndex].isCorrect;
+                    cell.classList.add(isRight ? 'answered-correct' : 'answered-wrong');
+                } else {
+                    cell.classList.add('answered-selected');
+                }
+            } else if (state.mode === 'exam' && state.examFinished) {
+                cell.classList.add('answered-wrong');
+            }
+
+            cell.onclick = () => {
+                // Если включен фильтр ошибок, выключаем его, чтобы точно найти нужный вопрос
+                if (state.filterErrors) {
+                    state.filterErrors = false;
+                    document.getElementById('filter-errors-btn').classList.remove('btn-active-filter');
+                    renderQuestions();
+                }
+                const target = document.getElementById(`question-card-${idx}`);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            };
+
+            grid.appendChild(cell);
+        });
+    }
+
+    function renderQuestions() {
+        const listEl = document.getElementById('questions-list');
+        const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+        const revealAnswers = state.mode === 'training' || state.examFinished;
+
+        listEl.innerHTML = '';
+        let visibleCount = 0;
+
+        state.questions.forEach((q, qIndex) => {
+            const hasAnswered = q.selectedOptionIndex !== null;
+            const isCorrect = hasAnswered && q.options[q.selectedOptionIndex].isCorrect;
+            const isWrong = (hasAnswered && !isCorrect) || (state.mode === 'exam' && state.examFinished && !hasAnswered);
+
+            // Фильтр «Только ошибки»
+            if (state.filterErrors) {
+                if (!revealAnswers || !isWrong) {
+                    return;
+                }
+            }
+
+            // Поисковый фильтр
+            if (searchQuery) {
+                const inQuestion = q.question.toLowerCase().includes(searchQuery);
+                const inOptions = q.options.some(o => o.text.toLowerCase().includes(searchQuery));
+                if (!inQuestion && !inOptions) {
+                    return;
+                }
+            }
+
+            visibleCount++;
+
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.id = `question-card-${qIndex}`;
+
+            if (revealAnswers && (hasAnswered || state.examFinished)) {
+                if (isCorrect) card.classList.add('card-correct');
+                else if (isWrong) card.classList.add('card-wrong');
+            }
+
+            // Заголовок вопроса
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'question-header';
+
+            const qText = document.createElement('div');
+            qText.className = 'question-text';
+            qText.textContent = `${qIndex + 1}. ${q.question}`;
+
+            const badge = document.createElement('span');
+            badge.className = 'q-badge';
+            badge.textContent = `№ ${qIndex + 1} / ${state.questions.length}`;
+
+            headerDiv.appendChild(qText);
+            headerDiv.appendChild(badge);
+            card.appendChild(headerDiv);
+
+            // Варианты ответов
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options-list';
+
+            q.options.forEach((opt, optIndex) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn';
+
+                const isSelected = q.selectedOptionIndex === optIndex;
+
+                if (state.mode === 'training') {
+                    if (hasAnswered) {
+                        btn.disabled = true;
+                        if (opt.isCorrect) {
+                            btn.classList.add('correct');
+                        } else if (isSelected) {
+                            btn.classList.add('wrong');
+                        }
+                    }
+                } else {
+                    // Режим экзамена
+                    if (state.examFinished) {
+                        btn.disabled = true;
+                        if (opt.isCorrect) {
+                            btn.classList.add('correct');
+                        } else if (isSelected) {
+                            btn.classList.add('wrong');
+                        }
+                    } else if (isSelected) {
+                        btn.classList.add('selected');
+                    }
+                }
+
+                const letterSpan = document.createElement('span');
+                letterSpan.className = 'option-letter';
+                letterSpan.textContent = LETTERS[optIndex] || (optIndex + 1);
+
+                const textSpan = document.createElement('span');
+                textSpan.textContent = opt.text;
+
+                btn.appendChild(letterSpan);
+                btn.appendChild(textSpan);
+                btn.onclick = () => handleOptionSelect(qIndex, optIndex);
+
+                optionsDiv.appendChild(btn);
+            });
+
+            card.appendChild(optionsDiv);
+            listEl.appendChild(card);
+        });
+
+        if (visibleCount === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'empty-state';
+            empty.textContent = state.filterErrors
+                ? 'Ошибок пока нет! Отличная работа.'
+                : 'По вашему запросу ничего не найдено.';
+            listEl.appendChild(empty);
+        }
+    }
+
+    function renderAll() {
+        updateStatsUI();
+        renderNavGrid();
+        renderQuestions();
+    }
+
+    function toggleNavGrid() {
+        const grid = document.getElementById('nav-grid');
+        grid.classList.toggle('open');
+    }
+
+    function toggleTheme() {
+        const html = document.documentElement;
+        const current = html.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('family-law-quiz-theme', next);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            el.classList.remove('show');
+        }, 2400);
+    }
+
+    // Инициализация темы и запуск при загрузке
+    (function bootstrap() {
+        const savedTheme = localStorage.getItem('family-law-quiz-theme');
+        if (savedTheme) {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        initTest();
+    })();
+</script>
+
+</body>
+</html>
